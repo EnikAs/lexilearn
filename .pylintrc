@@ -1,0 +1,19 @@
+[MASTER]
+load-plugins=pylint_django
+ignore=migrations
+django-settings-module=lexilearn.settings
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    too-few-public-methods,
+    broad-exception-caught,
+    import-outside-toplevel
+
+[FORMAT]
+max-line-length=100
+
+[DESIGN]
+max-args=8
