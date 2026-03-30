@@ -1,0 +1,58 @@
+{% extends 'study/base.html' %}
+
+{% block title %}LexiLearn — главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Образовательный Django-проект</p>
+        <h1>Сервис для изучения терминов, карточек и мини-квизов</h1>
+        <p class="lead">LexiLearn помогает быстро собирать учебные темы, наполнять их карточками и проверять знания через тренировку с подсчетом очков и значков.</p>
+        <div class="actions">
+            <a class="button" href="{% url 'study:quiz_setup' %}">Начать тренировку</a>
+            <a class="button button-light" href="{% url 'study:card_add' %}">Добавить карточку</a>
+        </div>
+    </div>
+    <div class="card panel">
+        <h2>Что уже реализовано</h2>
+        <ul class="feature-list">
+            <li>минимум 4 страницы и несколько сценариев работы пользователя;</li>
+            <li>2 формы ввода и редактирования с валидацией;</li>
+            <li>списки, детальные страницы и статистика;</li>
+            <li>геймификация: бонус за серию правильных ответов и значки.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="grid two-columns section-gap">
+    <div class="card panel">
+        <h2>Популярные темы</h2>
+        {% if topics %}
+            {% for topic in topics %}
+                <article class="topic-preview">
+                    <h3><a href="{% url 'study:topic_detail' topic.slug %}">{{ topic.title }}</a></h3>
+                    <p>{{ topic.description|truncatechars:120 }}</p>
+                    <p class="muted">Карточек: {{ topic.cards_total }} · Сложность: {{ topic.difficulty }}/5</p>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>Пока нет тем. Создайте первую и заполните её карточками.</p>
+        {% endif %}
+    </div>
+    <div class="card panel">
+        <h2>Последние сессии</h2>
+        {% if recent_sessions %}
+            <ul class="session-list">
+                {% for session in recent_sessions %}
+                    <li>
+                        <strong>{{ session.topic.title }}</strong>
+                        <span>{{ session.score }}% · {{ session.badge }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>После первой тренировки здесь появятся результаты и очки.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

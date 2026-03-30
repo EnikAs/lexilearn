@@ -1,0 +1,27 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Тренировка — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Вопрос {{ current_number }} из {{ total_questions }}</p>
+        <h1>{{ topic.title }}</h1>
+        <p class="lead">{% if direction == 'to_term' %}Введите термин по переводу.{% else %}Введите перевод по термину.{% endif %}</p>
+    </div>
+</section>
+
+<section class="card panel quiz-card">
+    <div class="chip">Подсказка: {{ card.hint|default:'пока без подсказки' }}</div>
+    <h2>{{ prompt }}</h2>
+    {% if card.image_url %}
+        <p><a href="{{ card.image_url }}" target="_blank" rel="noreferrer">Открыть иллюстрацию</a></p>
+    {% endif %}
+    <form method="post" class="quiz-form">
+        {% csrf_token %}
+        <label for="user_answer">Ваш ответ</label>
+        <input id="user_answer" name="user_answer" type="text" autocomplete="off" autofocus>
+        <button class="button" type="submit">Проверить и продолжить</button>
+    </form>
+</section>
+{% endblock %}

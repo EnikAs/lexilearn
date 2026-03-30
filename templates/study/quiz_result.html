@@ -1,0 +1,55 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Результат — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Результаты</p>
+        <h1>{{ session.topic.title }}</h1>
+        <p class="lead">Итоговая оценка: {{ session.score }}% · Значок: {{ session.badge }}</p>
+    </div>
+    <a class="button" href="{% url 'study:quiz_setup' %}">Пройти ещё раз</a>
+</section>
+
+<section class="grid three-columns section-gap">
+    <article class="card panel stat-card">
+        <h2>{{ session.correct_answers }}/{{ session.questions_count }}</h2>
+        <p>Правильных ответов</p>
+    </article>
+    <article class="card panel stat-card">
+        <h2>{{ session.accuracy }}%</h2>
+        <p>Точность без бонусов</p>
+    </article>
+    <article class="card panel stat-card">
+        <h2>+{{ session.streak_bonus }}</h2>
+        <p>Бонус за серию</p>
+    </article>
+</section>
+
+<section class="card panel section-gap">
+    <h2>Разбор ответов</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Вопрос</th>
+                    <th>Ваш ответ</th>
+                    <th>Правильный ответ</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in session.review %}
+                    <tr>
+                        <td>{{ item.prompt }}</td>
+                        <td>{{ item.user_answer }}</td>
+                        <td>{{ item.expected }}</td>
+                        <td>{% if item.is_correct %}✅ Верно{% else %}❌ Ошибка{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

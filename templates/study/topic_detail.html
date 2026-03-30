@@ -1,0 +1,71 @@
+{% extends 'study/base.html' %}
+
+{% block title %}{{ topic.title }} — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Детали темы</p>
+        <h1>{{ topic.title }}</h1>
+        <p class="lead">{{ topic.description }}</p>
+    </div>
+    <div class="actions">
+        <a class="button" href="{% url 'study:card_add' %}?topic={{ topic.slug }}">Добавить карточку</a>
+        <a class="button button-light" href="{% url 'study:quiz_setup' %}">Открыть тренировку</a>
+    </div>
+</section>
+
+<section class="grid two-columns section-gap">
+    <div class="card panel">
+        <h2>Параметры</h2>
+        <ul class="detail-list">
+            <li><strong>Предмет:</strong> {{ topic.get_subject_display }}</li>
+            <li><strong>Сложность:</strong> {{ topic.difficulty }}/5</li>
+            <li><strong>Цель:</strong> {{ topic.learning_goal }}</li>
+            <li><strong>Среднее освоение:</strong> {{ topic.average_mastery }}%</li>
+        </ul>
+        <div class="progress"><span style="width: {{ topic.average_mastery }}%"></span></div>
+    </div>
+    <div class="card panel">
+        <h2>Как использовать тему</h2>
+        <p>Карточки можно редактировать, а затем отправлять в тренировку. Алгоритм подбирает в первую очередь те элементы, которые освоены хуже остальных.</p>
+    </div>
+</section>
+
+<section class="card panel section-gap">
+    <h2>Карточки</h2>
+    {% if topic.cards.all %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Термин</th>
+                        <th>Ответ</th>
+                        <th>Подсказка</th>
+                        <th>Освоение</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for card in topic.cards.all %}
+                        <tr>
+                            <td>
+                                <strong>{{ card.term }}</strong>
+                                {% if card.example_sentence %}
+                                    <div class="muted small-text">{{ card.example_sentence }}</div>
+                                {% endif %}
+                            </td>
+                            <td>{{ card.translation }}</td>
+                            <td>{{ card.hint|default:'—' }}</td>
+                            <td>{{ card.mastery }}%</td>
+                            <td><a href="{% url 'study:card_edit' card.pk %}">Редактировать</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Пока карточек нет. Добавьте первую, чтобы тема стала доступна для квиза.</p>
+    {% endif %}
+</section>
+{% endblock %}

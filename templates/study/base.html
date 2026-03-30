@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LexiLearn{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'study/css/styles.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-bar">
+        <a class="brand" href="{% url 'study:home' %}">LexiLearn</a>
+        <nav>
+            <a href="{% url 'study:topic_list' %}">Темы</a>
+            <a href="{% url 'study:quiz_setup' %}">Тренировка</a>
+            <a href="{% url 'study:statistics' %}">Статистика</a>
+            <a class="button button-small" href="{% url 'study:topic_add' %}">Новая тема</a>
+        </nav>
+    </div>
+</header>
+<main class="container page-content">
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <p>Учебный сервис для карточек, тестов и отслеживания прогресса.</p>
+        <p>Проект для локального запуска на Django.</p>
+    </div>
+</footer>
+</body>
+</html>

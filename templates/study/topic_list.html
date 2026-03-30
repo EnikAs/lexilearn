@@ -1,0 +1,58 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Темы — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Каталог</p>
+        <h1>Учебные темы</h1>
+    </div>
+    <a class="button" href="{% url 'study:topic_add' %}">Добавить тему</a>
+</section>
+
+<form class="card panel filter-form" method="get">
+    <div>
+        <label for="subject">Предмет</label>
+        <select id="subject" name="subject">
+            <option value="">Все</option>
+            {% for code, label in subject_choices %}
+                <option value="{{ code }}" {% if selected_subject == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label for="difficulty">Сложность</label>
+        <select id="difficulty" name="difficulty">
+            <option value="">Любая</option>
+            {% for value in difficulty_options %}
+                <option value="{{ value }}" {% if selected_difficulty == value|stringformat:'s' %}selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button class="button" type="submit">Применить</button>
+        <a class="button button-light" href="{% url 'study:topic_list' %}">Сбросить</a>
+    </div>
+</form>
+
+<div class="grid topic-grid">
+    {% for topic in topics %}
+        <article class="card panel">
+            <div class="badge-row">
+                <span class="chip">{{ topic.get_subject_display }}</span>
+                <span class="chip">Сложность {{ topic.difficulty }}/5</span>
+            </div>
+            <h2><a href="{% url 'study:topic_detail' topic.slug %}">{{ topic.title }}</a></h2>
+            <p>{{ topic.description|truncatechars:150 }}</p>
+            <p class="muted">Карточек: {{ topic.cards_total }} · Среднее освоение: {{ topic.average_mastery }}%</p>
+            <div class="progress"><span style="width: {{ topic.average_mastery }}%"></span></div>
+        </article>
+    {% empty %}
+        <div class="card panel empty-state">
+            <h2>Ничего не найдено</h2>
+            <p>Попробуйте изменить фильтры или добавьте новую тему.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

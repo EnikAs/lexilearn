@@ -1,0 +1,87 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Статистика — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Аналитика</p>
+        <h1>Прогресс обучения</h1>
+    </div>
+</section>
+
+<section class="grid three-columns section-gap">
+    <article class="card panel stat-card">
+        <h2>{{ total_topics }}</h2>
+        <p>Тем в каталоге</p>
+    </article>
+    <article class="card panel stat-card">
+        <h2>{{ total_cards }}</h2>
+        <p>Карточек всего</p>
+    </article>
+    <article class="card panel stat-card">
+        <h2>{{ mastered_cards }}</h2>
+        <p>Карточек с освоением 80%+</p>
+    </article>
+</section>
+
+<section class="grid two-columns section-gap">
+    <div class="card panel">
+        <h2>Средний результат</h2>
+        <p class="big-number">{{ average_score }}%</p>
+        <p class="muted">На основе всех завершенных тренировок.</p>
+    </div>
+    <div class="card panel">
+        <h2>Всего сессий</h2>
+        <p class="big-number">{{ total_sessions }}</p>
+        <p class="muted">Каждая завершенная попытка сохраняется в базе.</p>
+    </div>
+</section>
+
+<section class="card panel section-gap">
+    <h2>Темы и прогресс</h2>
+    {% if topics %}
+        {% for topic in topics %}
+            <div class="topic-preview">
+                <div class="between">
+                    <strong>{{ topic.title }}</strong>
+                    <span>{{ topic.average_mastery }}%</span>
+                </div>
+                <div class="progress"><span style="width: {{ topic.average_mastery }}%"></span></div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Статистика появится после заполнения контента.</p>
+    {% endif %}
+</section>
+
+<section class="card panel section-gap">
+    <h2>Последние результаты</h2>
+    {% if recent_sessions %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Тема</th>
+                        <th>Счет</th>
+                        <th>Значок</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in recent_sessions %}
+                        <tr>
+                            <td>{{ session.created_at|date:'d.m.Y H:i' }}</td>
+                            <td>{{ session.topic.title }}</td>
+                            <td>{{ session.score }}%</td>
+                            <td>{{ session.badge }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Пока нет завершенных сессий.</p>
+    {% endif %}
+</section>
+{% endblock %}

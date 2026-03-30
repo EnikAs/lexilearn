@@ -1,0 +1,33 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Новая тема — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Форма</p>
+        <h1>Добавить тему</h1>
+    </div>
+</section>
+
+<form class="card panel form-card" method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+        <div class="form-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+            {% for error in field.errors %}
+                <div class="error-text">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <div class="actions">
+        <button class="button" type="submit">Сохранить тему</button>
+        <a class="button button-light" href="{% url 'study:topic_list' %}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'study/base.html' %}
+
+{% block title %}Запуск тренировки — LexiLearn{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">Тестирование</p>
+        <h1>Настройка мини-квиза</h1>
+        <p class="lead">Выберите тему, количество вопросов и режим. Система автоматически отдаст приоритет карточкам с низким уровнем освоения.</p>
+    </div>
+</section>
+
+<form class="card panel form-card" method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+        <div class="form-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+                <div class="error-text">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <button class="button" type="submit">Начать тренировку</button>
+</form>
+{% endblock %}
