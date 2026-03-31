@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.site-header {
+    background: #111827;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.brand,
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 14px;
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-left: 0;
+}
+
+.page-content {
+    padding: 32px 0 56px;
+}
+
+.site-footer {
+    border-top: 1px solid #d8e0ee;
+    background: #ffffff;
+    padding: 20px 0;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.hero,
+.grid,
+.section-head,
+.actions,
+.badge-row,
+.between,
+.filter-form {
+    display: flex;
+    gap: 20px;
+}
+
+.hero,
+.section-head,
+.between {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grid {
+    flex-wrap: wrap;
+}
+
+.two-columns > * {
+    flex: 1 1 320px;
+}
+
+.three-columns > * {
+    flex: 1 1 210px;
+}
+
+.topic-grid > * {
+    flex: 1 1 300px;
+}
+
+.card.panel {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
+}
+
+.hero {
+    align-items: stretch;
+}
+
+.eyebrow,
+.muted,
+.small-text {
+    color: #6b7280;
+}
+
+.eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lead {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 700px;
+}
+
+.feature-list,
+.detail-list,
+.session-list {
+    padding-left: 20px;
+    line-height: 1.7;
+}
+
+.session-list li,
+.topic-preview {
+    margin-bottom: 14px;
+}
+
+.button {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 700;
+}
+
+.button-small {
+    padding: 10px 14px;
+}
+
+.button-light {
+    background: #e5edff;
+    color: #1d4ed8;
+}
+
+.filter-form,
+.form-card,
+.quiz-form {
+    flex-direction: column;
+}
+
+.filter-form {
+    align-items: end;
+    margin-bottom: 24px;
+}
+
+.filter-form > div {
+    width: 100%;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font: inherit;
+    background: #ffffff;
+}
+
+.error-text,
+.form-errors,
+.message.error {
+    color: #991b1b;
+}
+
+.form-errors,
+.message {
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.message {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.message.success {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.message.info {
+    background: #eff6ff;
+}
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #2563eb);
+}
+
+.chip {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 0.92rem;
+}
+
+.section-gap {
+    margin-top: 24px;
+}
+
+.big-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.quiz-card h2,
+.stat-card h2 {
+    margin-top: 8px;
+    font-size: 2rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+}
+
+.empty-state {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .nav-bar,
+    .hero,
+    .section-head,
+    .footer-grid,
+    .between {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 12px;
+    }
+}
