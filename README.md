@@ -48,10 +48,6 @@ lexilearn/
    python -m venv venv
    source venv/bin/activate
    ```
-   Для Windows:
-   ```bash
-   venv\Scriptsctivate
-   ```
 3. Установить зависимости:
    ```bash
    pip install -r requirements.txt
